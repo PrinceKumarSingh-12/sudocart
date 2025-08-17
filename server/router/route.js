@@ -70,9 +70,15 @@ router.get('/userinfo', async (req, res) => {
     if (!user) return res.status(404).json("User not found");
 
     res.status(200).json({
-      name: user.fullName,   // or user.name, based on your schema
+      name: user.name,
       email: user.email,
-      mobile: user.mobile
+      mobile: user.mobile,
+      gender: user.gender,
+      dob: user.dob,
+      address: user.address,
+      city: user.city,
+      state: user.state,
+      pincode: user.pincode
     });
   } catch (error) {
     console.error("UserInfo error:", error);
